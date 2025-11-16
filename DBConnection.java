@@ -6,7 +6,7 @@ public class DBConnection {
     // TODO: change these to match your MySQL installation
     private static final String URL = "jdbc:mysql://localhost:3306/restaurant?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";
-    private static final String PASSWORD = "_.Dhairya._";
+    private static final String PASSWORD = "xxxx";
 
     static {
         try {
