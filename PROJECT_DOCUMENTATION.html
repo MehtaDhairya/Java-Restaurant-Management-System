@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System - Project Documentation</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 20mm auto;
+            padding: 20px;
+            color: #333;
+            background: white;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #95a5a6;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            page-break-after: avoid;
+        }
+        
+        h4 {
+            color: #666;
+            margin-top: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+        
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 30px 0;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        
+        strong {
+            color: #2c3e50;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Restaurant Management System</h1>
+        <h2>Project Documentation</h2>
+    </div>
+
+    <div class="section">
+        <h1>1. Project Overview</h1>
+        
+        <h3>1.1 Title</h3>
+        <p><strong>Restaurant Management System</strong></p>
+        
+        <h3>1.2 Introduction</h3>
+        <p>This is a console-based Restaurant Management System developed in Java. The system provides functionality for both customers and administrators to manage restaurant operations including menu viewing, order placement, and menu management.</p>
+        
+        <h3>1.3 Objectives</h3>
+        <ul>
+            <li>Provide a user-friendly interface for restaurant operations</li>
+            <li>Implement role-based access control (Admin and Customer)</li>
+            <li>Enable menu management (CRUD operations)</li>
+            <li>Allow customers to view menu and place orders</li>
+            <li>Maintain data persistence using MySQL database</li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>2. System Requirements</h1>
+        
+        <h3>2.1 Software Requirements</h3>
+        <ul>
+            <li><strong>Programming Language</strong>: Java (JDK 8 or higher)</li>
+            <li><strong>Database</strong>: MySQL Server</li>
+            <li><strong>JDBC Driver</strong>: MySQL Connector/J (mysql-connector-j-9.5.0.jar)</li>
+            <li><strong>IDE</strong>: Any Java IDE (Eclipse, IntelliJ IDEA, VS Code, etc.)</li>
+        </ul>
+        
+        <h3>2.2 Hardware Requirements</h3>
+        <ul>
+            <li>Minimum 2GB RAM</li>
+            <li>500MB free disk space</li>
+            <li>Internet connection (for initial setup)</li>
+        </ul>
+        
+        <h3>2.3 Database Requirements</h3>
+        <ul>
+            <li>MySQL Server installed and running</li>
+            <li>Database name: <code>restaurant</code></li>
+            <li>Required tables:
+                <ul>
+                    <li><code>user</code> table (username, password, role)</li>
+                    <li><code>menu</code> table (id, item_name, price)</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>3. Database Design</h1>
+        
+        <h3>3.1 Database Schema</h3>
+        
+        <h4>Table: <code>user</code></h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Column Name</th>
+                    <th>Data Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>username</td>
+                    <td>VARCHAR</td>
+                    <td>PRIMARY KEY</td>
+                    <td>Unique username for login</td>
+                </tr>
+                <tr>
+                    <td>password</td>
+                    <td>VARCHAR</td>
+                    <td>NOT NULL</td>
+                    <td>User password (currently plain text)</td>
+                </tr>
+                <tr>
+                    <td>role</td>
+                    <td>VARCHAR</td>
+                    <td>NOT NULL</td>
+                    <td>User role: 'admin' or 'customer'</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h4>Table: <code>menu</code></h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Column Name</th>
+                    <th>Data Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>INT</td>
+                    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                    <td>Unique menu item identifier</td>
+                </tr>
+                <tr>
+                    <td>item_name</td>
+                    <td>VARCHAR</td>
+                    <td>NOT NULL</td>
+                    <td>Name of the menu item</td>
+                </tr>
+                <tr>
+                    <td>price</td>
+                    <td>INT</td>
+                    <td>NOT NULL</td>
+                    <td>Price of the menu item</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>3.2 Database Connection</h3>
+        <ul>
+            <li><strong>Host</strong>: localhost</li>
+            <li><strong>Port</strong>: 3306</li>
+            <li><strong>Database</strong>: restaurant</li>
+            <li><strong>Connection URL</strong>: <code>jdbc:mysql://localhost:3306/restaurant?useSSL=false&serverTimezone=UTC</code></li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>4. System Architecture</h1>
+        
+        <h3>4.1 Class Structure</h3>
+        <pre><code>Restaurant Management System
+│
+├── RestaurantSystem.java (Main Application)
+│   └── Handles user interface and menu navigation
+│
+├── DBConnection.java (Database Connection Manager)
+│   └── Manages database connections
+│
+├── UserDAO.java (User Data Access Object)
+│   └── Handles user authentication
+│
+└── MenuDAO.java (Menu Data Access Object)
+    └── Handles menu CRUD operations</code></pre>
+        
+        <h3>4.2 Class Descriptions</h3>
+        
+        <h4>4.2.1 RestaurantSystem.java</h4>
+        <p><strong>Purpose</strong>: Main entry point of the application. Manages the user interface and coordinates between different components.</p>
+        <p><strong>Key Methods</strong>:</p>
+        <ul>
+            <li><code>main(String[] args)</code>: Entry point, handles login and main menu</li>
+            <li><code>adminLoop(Scanner sc, MenuDAO menuDAO)</code>: Handles admin-specific operations</li>
+        </ul>
+        <p><strong>Features</strong>:</p>
+        <ul>
+            <li>User authentication</li>
+            <li>Role-based menu display</li>
+            <li>Order placement (for customers)</li>
+            <li>Admin menu management</li>
+        </ul>
+        
+        <h4>4.2.2 DBConnection.java</h4>
+        <p><strong>Purpose</strong>: Centralized database connection management using Singleton pattern.</p>
+        <p><strong>Key Methods</strong>:</p>
+        <ul>
+            <li><code>getConnection()</code>: Returns a database connection instance</li>
+        </ul>
+        <p><strong>Configuration</strong>:</p>
+        <ul>
+            <li>Static initialization block loads MySQL JDBC driver</li>
+            <li>Connection parameters: URL, USER, PASSWORD</li>
+        </ul>
+        
+        <h4>4.2.3 UserDAO.java</h4>
+        <p><strong>Purpose</strong>: Data Access Object for user-related database operations.</p>
+        <p><strong>Key Methods</strong>:</p>
+        <ul>
+            <li><code>login(String username, String password)</code>: Authenticates user and returns role</li>
+        </ul>
+        <p><strong>Security Note</strong>: Currently uses plain text passwords. For production, implement password hashing.</p>
+        
+        <h4>4.2.4 MenuDAO.java</h4>
+        <p><strong>Purpose</strong>: Data Access Object for menu-related database operations.</p>
+        <p><strong>Key Methods</strong>:</p>
+        <ul>
+            <li><code>displayMenu()</code>: Displays all menu items</li>
+            <li><code>addItem(String itemName, int price)</code>: Adds a new menu item</li>
+            <li><code>removeItemById(int id)</code>: Removes a menu item by ID</li>
+            <li><code>updateItem(int id, String newName, int newPrice)</code>: Updates menu item details</li>
+            <li><code>exists(int id)</code>: Checks if a menu item exists</li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>5. System Flow</h1>
+        
+        <h3>5.1 User Flow Diagram</h3>
+        <pre><code>Start
+  │
+  ├─→ Login (Username & Password)
+  │
+  ├─→ Authentication Check
+  │   ├─→ Invalid → Exit
+  │   └─→ Valid → Determine Role
+  │
+  ├─→ Main Menu
+  │   ├─→ View Menu (All users)
+  │   ├─→ Place Order (Customer only)
+  │   ├─→ Admin Options (Admin only)
+  │   └─→ Exit
+  │
+  └─→ Admin Menu (if Admin)
+      ├─→ Add Item
+      ├─→ Remove Item
+      ├─→ Update Item
+      └─→ Back to Main Menu</code></pre>
+        
+        <h3>5.2 Use Cases</h3>
+        
+        <h4>Use Case 1: Customer Login and Order</h4>
+        <ol>
+            <li>Customer enters username and password</li>
+            <li>System validates credentials</li>
+            <li>Customer views menu</li>
+            <li>Customer selects item ID to place order</li>
+            <li>System confirms order placement</li>
+        </ol>
+        
+        <h4>Use Case 2: Admin Menu Management</h4>
+        <ol>
+            <li>Admin logs in</li>
+            <li>Admin accesses Admin Options</li>
+            <li>Admin can:
+                <ul>
+                    <li>Add new menu items</li>
+                    <li>Remove existing items</li>
+                    <li>Update item details (name/price)</li>
+                </ul>
+            </li>
+            <li>Changes are reflected in the database</li>
+        </ol>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>6. Implementation Details</h1>
+        
+        <h3>6.1 Key Features</h3>
+        
+        <h4>6.1.1 Authentication System</h4>
+        <ul>
+            <li>Username and password-based authentication</li>
+            <li>Role-based access control (Admin/Customer)</li>
+            <li>Secure SQL queries using PreparedStatement</li>
+        </ul>
+        
+        <h4>6.1.2 Menu Management</h4>
+        <ul>
+            <li><strong>View Menu</strong>: Displays all available items with ID, name, and price</li>
+            <li><strong>Add Item</strong>: Admin can add new items with name and price</li>
+            <li><strong>Update Item</strong>: Admin can modify existing item details</li>
+            <li><strong>Remove Item</strong>: Admin can delete items from menu</li>
+        </ul>
+        
+        <h4>6.1.3 Order Placement</h4>
+        <ul>
+            <li>Customers can view menu and place orders by item ID</li>
+            <li>System validates item existence before order confirmation</li>
+        </ul>
+        
+        <h3>6.2 Error Handling</h3>
+        <ul>
+            <li>Input validation for numeric inputs</li>
+            <li>Database connection error handling</li>
+            <li>SQL exception handling with user-friendly messages</li>
+            <li>Invalid option handling</li>
+        </ul>
+        
+        <h3>6.3 Security Features</h3>
+        <ul>
+            <li>PreparedStatement usage prevents SQL injection</li>
+            <li>Try-with-resources ensures proper resource management</li>
+            <li>Connection pooling through DBConnection class</li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>7. Code Structure</h1>
+        
+        <h3>7.1 Package Organization</h3>
+        <pre><code>Java Project/
+│
+├── DBConnection.java          (Database connection utility)
+├── RestaurantSystem.java    (Main application)
+├── UserDAO.java            (User data access)
+├── MenuDAO.java            (Menu data access)
+├── TestConnection1.java    (Database connection test)
+│
+└── lib/
+    └── mysql-connector-j-9.5.0.jar  (MySQL JDBC driver)</code></pre>
+        
+        <h3>7.2 Dependencies</h3>
+        <ul>
+            <li><strong>mysql-connector-j-9.5.0.jar</strong>: MySQL JDBC driver for database connectivity</li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>8. Setup and Installation</h1>
+        
+        <h3>8.1 Prerequisites</h3>
+        <ol>
+            <li>Install Java JDK (8 or higher)</li>
+            <li>Install MySQL Server</li>
+            <li>Download MySQL Connector/J driver</li>
+        </ol>
+        
+        <h3>8.2 Database Setup</h3>
+        
+        <h4>Step 1: Create Database</h4>
+        <pre><code>CREATE DATABASE restaurant;
+USE restaurant;</code></pre>
+        
+        <h4>Step 2: Create Tables</h4>
+        <pre><code>-- Create user table
+CREATE TABLE user (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(50) NOT NULL,
+    role VARCHAR(20) NOT NULL
+);
+
+-- Create menu table
+CREATE TABLE menu (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    item_name VARCHAR(100) NOT NULL,
+    price INT NOT NULL
+);</code></pre>
+        
+        <h4>Step 3: Insert Sample Data</h4>
+        <pre><code>-- Insert sample users
+INSERT INTO user (username, password, role) VALUES
+('admin', 'admin123', 'admin'),
+('customer1', 'pass123', 'customer');
+
+-- Insert sample menu items
+INSERT INTO menu (item_name, price) VALUES
+('Pizza', 250),
+('Burger', 150),
+('Pasta', 200),
+('Salad', 100);</code></pre>
+        
+        <h3>8.3 Application Setup</h3>
+        <ol>
+            <li><strong>Configure Database Connection</strong>
+                <ul>
+                    <li>Open <code>DBConnection.java</code></li>
+                    <li>Update URL, USER, and PASSWORD constants to match your MySQL configuration</li>
+                </ul>
+            </li>
+            <li><strong>Add JDBC Driver</strong>
+                <ul>
+                    <li>Ensure <code>mysql-connector-j-9.5.0.jar</code> is in the <code>lib/</code> folder</li>
+                    <li>Add it to your project's classpath</li>
+                </ul>
+            </li>
+            <li><strong>Compile and Run</strong>
+                <pre><code>javac -cp "lib/mysql-connector-j-9.5.0.jar" *.java
+java -cp ".;lib/mysql-connector-j-9.5.0.jar" RestaurantSystem</code></pre>
+            </li>
+        </ol>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>9. Testing</h1>
+        
+        <h3>9.1 Test Connection</h3>
+        <p>Run <code>TestConnection1.java</code> to verify database connectivity:</p>
+        <pre><code>java -cp ".;lib/mysql-connector-j-9.5.0.jar" TestConnection1</code></pre>
+        <p>Expected Output:</p>
+        <pre><code>Database Connected Successfully!</code></pre>
+        
+        <h3>9.2 Functional Testing</h3>
+        
+        <h4>Test Case 1: Customer Login</h4>
+        <ul>
+            <li><strong>Input</strong>: Valid customer credentials</li>
+            <li><strong>Expected</strong>: Successful login, customer menu displayed</li>
+        </ul>
+        
+        <h4>Test Case 2: Admin Login</h4>
+        <ul>
+            <li><strong>Input</strong>: Valid admin credentials</li>
+            <li><strong>Expected</strong>: Successful login, admin menu with management options</li>
+        </ul>
+        
+        <h4>Test Case 3: Add Menu Item</h4>
+        <ul>
+            <li><strong>Input</strong>: Item name and price</li>
+            <li><strong>Expected</strong>: Item added to database, confirmation message</li>
+        </ul>
+        
+        <h4>Test Case 4: Place Order</h4>
+        <ul>
+            <li><strong>Input</strong>: Valid item ID</li>
+            <li><strong>Expected</strong>: Order confirmation message</li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>10. Sample Output</h1>
+        
+        <h3>10.1 Login Screen</h3>
+        <pre><code>=== Welcome to Java Restaurant ===
+Username: customer1
+Password: pass123
+Logged in as: customer</code></pre>
+        
+        <h3>10.2 Main Menu (Customer)</h3>
+        <pre><code>===== Main Menu =====
+1. View Menu
+2. Place Order
+4. Exit
+Choose: 1</code></pre>
+        
+        <h3>10.3 Menu Display</h3>
+        <pre><code>======= MENU =======
+1. Pizza -- 250rs
+2. Burger -- 150rs
+3. Pasta -- 200rs
+4. Salad -- 100rs</code></pre>
+        
+        <h3>10.4 Admin Menu</h3>
+        <pre><code>--- Admin Options ---
+a. Add Item
+b. Remove Item
+c. Update Item
+d. Back to Main Menu
+Choose: a</code></pre>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>11. Limitations and Future Enhancements</h1>
+        
+        <h3>11.1 Current Limitations</h3>
+        <ol>
+            <li><strong>Security</strong>: Passwords stored in plain text (should use hashing)</li>
+            <li><strong>Order Management</strong>: Orders are not stored in database</li>
+            <li><strong>User Interface</strong>: Console-based only (no GUI)</li>
+            <li><strong>Payment</strong>: No payment processing</li>
+            <li><strong>Order History</strong>: No order tracking or history</li>
+        </ol>
+        
+        <h3>11.2 Future Enhancements</h3>
+        <ol>
+            <li>Implement password hashing (BCrypt/SHA-256)</li>
+            <li>Add order management system with order storage</li>
+            <li>Develop GUI using Java Swing or JavaFX</li>
+            <li>Implement payment gateway integration</li>
+            <li>Add order history and tracking</li>
+            <li>Implement inventory management</li>
+            <li>Add reporting and analytics features</li>
+            <li>Multi-user concurrent access support</li>
+            <li>Email notifications for orders</li>
+            <li>Menu item categories and search functionality</li>
+        </ol>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>12. Conclusion</h1>
+        <p>This Restaurant Management System demonstrates the implementation of a basic CRUD application using Java and MySQL. The system successfully implements:</p>
+        <ul>
+            <li>Database connectivity</li>
+            <li>User authentication and authorization</li>
+            <li>Menu management operations</li>
+            <li>Role-based access control</li>
+        </ul>
+        <p>The project follows object-oriented principles with clear separation of concerns through DAO pattern. While the current implementation is functional, there is significant scope for enhancement in terms of security, features, and user interface.</p>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>13. References</h1>
+        <ul>
+            <li>Java JDBC Documentation: https://docs.oracle.com/javase/tutorial/jdbc/</li>
+            <li>MySQL Documentation: https://dev.mysql.com/doc/</li>
+            <li>MySQL Connector/J: https://dev.mysql.com/doc/connector-j/</li>
+        </ul>
+    </div>
+
+    <hr class="page-break">
+
+    <div class="section">
+        <h1>14. Appendix</h1>
+        
+        <h3>14.1 SQL Scripts</h3>
+        
+        <h4>Complete Database Setup Script</h4>
+        <pre><code>-- Create database
+CREATE DATABASE IF NOT EXISTS restaurant;
+USE restaurant;
+
+-- Create user table
+CREATE TABLE IF NOT EXISTS user (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(50) NOT NULL,
+    role VARCHAR(20) NOT NULL CHECK (role IN ('admin', 'customer'))
+);
+
+-- Create menu table
+CREATE TABLE IF NOT EXISTS menu (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    item_name VARCHAR(100) NOT NULL,
+    price INT NOT NULL CHECK (price > 0)
+);
+
+-- Insert default admin user
+INSERT INTO user (username, password, role) 
+VALUES ('admin', 'admin123', 'admin')
+ON DUPLICATE KEY UPDATE username=username;
+
+-- Insert sample customer
+INSERT INTO user (username, password, role) 
+VALUES ('customer1', 'pass123', 'customer')
+ON DUPLICATE KEY UPDATE username=username;
+
+-- Insert sample menu items
+INSERT INTO menu (item_name, price) VALUES
+('Pizza', 250),
+('Burger', 150),
+('Pasta', 200),
+('Salad', 100),
+('Soup', 120),
+('Sandwich', 180);</code></pre>
+        
+        <h3>14.2 Troubleshooting</h3>
+        
+        <h4>Common Issues</h4>
+        
+        <p><strong>Issue 1: ClassNotFoundException</strong></p>
+        <ul>
+            <li><strong>Solution</strong>: Ensure MySQL Connector/J is in classpath</li>
+        </ul>
+        
+        <p><strong>Issue 2: Connection Refused</strong></p>
+        <ul>
+            <li><strong>Solution</strong>: Verify MySQL server is running and credentials are correct</li>
+        </ul>
+        
+        <p><strong>Issue 3: Access Denied</strong></p>
+        <ul>
+            <li><strong>Solution</strong>: Check MySQL user permissions and password</li>
+        </ul>
+        
+        <p><strong>Issue 4: Table Not Found</strong></p>
+        <ul>
+            <li><strong>Solution</strong>: Run database setup scripts to create tables</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p><strong>Document Version</strong>: 1.0</p>
+        <p><strong>Last Updated</strong>: <span id="date"></span></p>
+        <p><strong>Project</strong>: Restaurant Management System</p>
+    </div>
+
+    <script>
+        document.getElementById('date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>
+
